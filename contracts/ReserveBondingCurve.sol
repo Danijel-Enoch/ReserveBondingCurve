@@ -1,5 +1,5 @@
 //SPDX-License-Identifier: Unlicense
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.18;
 
 /**
 * @title ReserveBondingCurve
@@ -26,7 +26,7 @@ library ReserveBondingCurve {
     *   1:1 token price exists at a PaymentToken Reserve of 20 and a debtTokenTotalSupply of 100
     *   even though there are 5x as many debt tokens as payment tokens to pay them back, the exchange rate is still treated 1:1, only the curve is 5x steeper to accommodate bank runs
      */
-    function getDepositAmount(uint _amount, uint _paymentTokenReserve, uint _debtTokenTotalSupply, uint _reserveRate) external pure returns(uint out){
+    function getPurchaseAmount(uint _amount, uint _paymentTokenReserve, uint _debtTokenTotalSupply, uint _reserveRate) external pure returns(uint out){
         out = _getAmountOut(
             _amount,
             _paymentTokenReserve,                        // payment token is reserve in
@@ -39,7 +39,7 @@ library ReserveBondingCurve {
     /**
     * @dev the same function as above but for withdrawals: exchanges of debt token back to payment token.
      */
-    function getWithdrawalAmount(uint _amount, uint _paymentTokenReserve, uint _debtTokenTotalSupply, uint _reserveRate) external pure returns(uint out){
+    function getSellAmount(uint _amount, uint _paymentTokenReserve, uint _debtTokenTotalSupply, uint _reserveRate) external pure returns(uint out){
         out = _getAmountOut(
             _amount, 
             _debtTokenTotalSupply,                      // debt token supply is reserve in, 
